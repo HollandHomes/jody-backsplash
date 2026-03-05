@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Proposal - Jody Youmans Backsplash</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        canvas {
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            background-color: #f9fafb;
+            cursor: crosshair;
+        }
+        @media print {
+            body { background-color: white; padding: 0; }
+            #proposal-content { box-shadow: none; width: 100%; max-width: none; margin: 0; padding: 0; }
+            button, .no-print { display: none !important; }
+            .page-break { page-break-before: always; }
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-10">
+
+    <div id="proposal-content" class="max-w-4xl mx-auto bg-white rounded-lg shadow-xl p-6 sm:p-10">
+        
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-800">Holland Family Home Services, Inc.</h1>
+            <p class="text-md sm:text-lg text-gray-600 mt-2">70 Copperhead Trail, Murphy, NC • 828-541-2442 • TheHollandSeven@gmail.com</p>
+            <hr class="my-6 border-gray-300">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-gray-700 uppercase">Project Proposal</h2>
+        </header>
+
+        <section class="prose max-w-none text-gray-700">
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <div>
+                    <p class="mb-1 font-bold">Project Location:</p>
+                    <p class="italic text-gray-500">Jody Youmans</p>
+                    <p class="italic text-gray-500">62 Long Branch Rd</p>
+                    <p class="italic text-gray-500">Marble, NC 28905</p>
+                </div>
+                <div class="text-right">
+                    <p class="mb-1 font-bold">Date of Issue:</p>
+                    <p id="current-date-display">March 5, 2026</p>
+                    <p class="mt-2 font-bold text-indigo-600">Quote ID: HF-236012462</p>
+                </div>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-bold mt-8 mb-4">Project Summary</h3>
+            <p class="mb-6">This proposal outlines the scope of work for the <strong>Kitchen Backsplash Installation (~40 sq. ft.)</strong>. Our goal is to provide a high-quality, durable solution using professional-grade materials and industry-standard construction techniques.</p>
+        </section>
+
+        <!-- PROJECT SELECTION SECTION -->
+        <div class="space-y-6">
+            <h4 class="text-lg font-bold text-gray-800 border-b border-gray-300 pb-2">Investment Detail</h4>
+            
+            <!-- Base Quote -->
+            <div class="p-6 bg-gray-50 rounded-lg shadow-sm border-2 border-indigo-200">
+                <label class="flex items-start">
+                    <input type="checkbox" checked disabled class="mt-1 h-6 w-6 text-indigo-600 rounded cursor-default">
+                    <span class="ml-4 flex-1 text-base">
+                        <span class="text-lg font-semibold text-gray-900 block">Core Installation (Base Quote)</span>
+                        <div class="text-gray-600 mt-2 text-sm sm:text-base">
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Professional layout and setting of approximately 40 sq. ft. of tile.</li>
+                                <li>Application of grout.</li>
+                                <li>Final 100% silicone color-matched seal at countertop transitions.</li>
+                                <li>All materials to be supplied by the customer; quote covers labor and professional tools only.</li>
+                            </ul>
+                        </div>
+                        <span id="base-price-display" class="text-2xl font-bold text-green-700 mt-4 block">$650.00</span>
+                    </span>
+                </label>
+            </div>
+
+            <!-- Optional Add-On -->
+            <div class="p-6 bg-white rounded-lg shadow-sm border border-gray-300 hover:border-indigo-400 transition-colors">
+                <label class="flex items-start cursor-pointer">
+                    <input type="checkbox" id="add-prep" class="mt-1 h-6 w-6 text-indigo-600 rounded focus:ring-indigo-500">
+                    <span class="ml-4 flex-1 text-base">
+                        <span class="text-lg font-semibold text-gray-900 block">Optional Add-on: Deep Cleaning & Surface Prep</span>
+                        <div class="text-gray-600 mt-2 text-sm sm:text-base">
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Deep cleaning and degreasing of existing wall surfaces.</li>
+                                <li>Application of customer-supplied MAPEI EcoPrim Grip primer to ensure maximum tile adhesion.</li>
+                            </ul>
+                        </div>
+                        <span class="text-xl font-bold text-indigo-700 mt-4 block">+$150.00</span>
+                    </span>
+                </label>
+            </div>
+        </div>
+
+        <section class="prose max-w-none text-gray-700 mt-10">
+            <h3 class="text-xl sm:text-2xl font-bold mt-8 mb-4">Total Quote Summary</h3>
+        </section>
+
+        <div class="mt-6 p-6 bg-indigo-50 rounded-lg shadow-md">
+            <!-- Credit Card Toggle -->
+            <div class="mb-4 flex items-center justify-end border-b border-indigo-200 pb-4">
+                <label class="flex items-center cursor-pointer">
+                    <input type="checkbox" id="use-credit-card" class="h-5 w-5 text-indigo-600 rounded focus:ring-indigo-500">
+                    <span class="ml-2 text-sm font-medium text-gray-700">Pay with Credit Card (Adds 4% Bank Fee)</span>
+                </label>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center text-center sm:text-left">
+                <div>
+                    <h4 class="text-xl font-bold text-indigo-800 mb-1 sm:mb-0">Total Contract Price:</h4>
+                    <p id="fee-notice" class="text-xs text-indigo-600 hidden">(Includes 4% CC Processing Fee)</p>
+                </div>
+                <span id="total-price" class="text-3xl font-extrabold text-indigo-800">$650.00</span>
+            </div>
+        </div>
+
+        <section class="prose max-w-none text-gray-700 mt-8">
+            <h3 class="text-xl sm:text-2xl font-bold mt-8 mb-4">Acceptance & Payment Schedule</h3>
+            <p class="mb-6 font-semibold">No deposit is required for this project.</p>
+
+            <ul class="list-disc list-inside ml-4 space-y-2">
+                <li><strong>Final Payment:</strong> $<span id="payment-final-amount">650.00</span> Due in full upon substantial completion.</li>
+            </ul>
+
+            <div class="mt-8 grid sm:grid-cols-2 gap-8">
+                <div>
+                    <p class="mb-2"><strong>Estimated Timeline:</strong> <span id="duration-display">3</span> Working Days</p>
+                    <ul id="timeline-list" class="list-disc list-inside text-sm text-gray-600 space-y-1 ml-2 mt-2">
+                        <!-- Populated dynamically by JavaScript -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="mt-8 grid sm:grid-cols-2 gap-8">
+            <div>
+                <label for="client-name" class="block text-sm font-medium text-gray-700">Client Printed Name</label>
+                <input type="text" id="client-name" placeholder="Client Name" value="Jody Youmans" class="mt-1 block w-full bg-gray-100 px-3 py-2 border border-gray-400 rounded-md">
+            </div>
+            <div>
+                <label for="date" class="block text-sm font-medium text-gray-700">Date</label>
+                <input type="date" id="date" class="mt-1 block w-full bg-gray-100 px-3 py-2 border border-gray-400 rounded-md">
+            </div>
+        </div>
+
+        <div class="mt-8">
+            <label for="signature-pad" class="block text-sm font-medium text-gray-700">Client Signature</label>
+            <canvas id="signature-pad" width="400" height="150" class="mt-1 w-full sm:w-[400px]"></canvas>
+            <div class="mt-2 sm:w-[400px] text-right">
+                <button onclick="clearSignature()" class="text-sm text-gray-500 hover:text-gray-700 underline no-print">Clear Signature</button>
+            </div>
+        </div>
+
+        <div class="mt-10 pt-6 border-t-2 border-dashed border-gray-300 no-print">
+            <div class="mt-6 flex justify-center space-x-4">
+                <button onclick="window.print()" class="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 transition-colors">
+                    Save as PDF / Print
+                </button>
+            </div>
+        </div>
+        
+        <!-- ADDENDUM SECTION -->
+        <div class="mt-12 pt-6 border-t border-gray-300 page-break">
+             <h3 class="text-xl sm:text-2xl font-bold mt-8 mb-4 text-center">APPENDIX: CUSTOMER SHOPPING LIST & SPECIFICATIONS</h3>
+             <hr class="my-4 border-gray-300">
+
+            <div class="grid sm:grid-cols-2 gap-8 text-sm text-gray-700">
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-2">Customer Shopping List</h4>
+                    <p class="italic text-xs mb-4 text-gray-500">Please have these items on-site prior to the start date. Check them off as you purchase them!</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <input type="checkbox" id="shop-tile" class="peer mt-0.5 h-5 w-5 text-indigo-600 rounded border-gray-300 cursor-pointer focus:ring-indigo-500">
+                            <label for="shop-tile" class="ml-3 flex-1 text-gray-700 peer-checked:line-through peer-checked:text-gray-400 cursor-pointer transition-colors duration-200">
+                                <strong>Tile:</strong> 45 sq. ft. (includes 10% waste). <em>Customer selects style.</em>
+                            </label>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" id="shop-grout" class="peer mt-0.5 h-5 w-5 text-indigo-600 rounded border-gray-300 cursor-pointer focus:ring-indigo-500">
+                            <label for="shop-grout" class="ml-3 flex-1 text-gray-700 peer-checked:line-through peer-checked:text-gray-400 cursor-pointer transition-colors duration-200">
+                                <strong>Grout:</strong> 1 bag/container. <em>Customer selects color.</em>
+                            </label>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" id="shop-caulk" class="peer mt-0.5 h-5 w-5 text-indigo-600 rounded border-gray-300 cursor-pointer focus:ring-indigo-500">
+                            <label for="shop-caulk" class="ml-3 flex-1 text-gray-700 peer-checked:line-through peer-checked:text-gray-400 cursor-pointer transition-colors duration-200">
+                                <strong>Silicone Caulk:</strong> 2 tubes of 100% silicone. <em>Customer must select color to precisely match the grout.</em>
+                            </label>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" id="shop-trim" class="peer mt-0.5 h-5 w-5 text-indigo-600 rounded border-gray-300 cursor-pointer focus:ring-indigo-500">
+                            <label for="shop-trim" class="ml-3 flex-1 text-gray-700 peer-checked:line-through peer-checked:text-gray-400 cursor-pointer transition-colors duration-200">
+                                <strong>Schluter Trim Piece (Optional):</strong> For exposed tile edges. <em>Select applicable thickness to match your tile.</em>
+                            </label>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" id="shop-thinset" class="peer mt-0.5 h-5 w-5 text-indigo-600 rounded border-gray-300 cursor-pointer focus:ring-indigo-500">
+                            <label for="shop-thinset" class="ml-3 flex-1 text-gray-700 peer-checked:line-through peer-checked:text-gray-400 cursor-pointer transition-colors duration-200">
+                                <strong>Thinset Mortar:</strong> 2 bags of MAPEI Large-Format Floor/Wall White Thinset Mortar <em class="text-xs text-indigo-600">(Lowe's Item #12940)</em>.
+                            </label>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" id="shop-primer" class="peer mt-0.5 h-5 w-5 text-indigo-600 rounded border-gray-300 cursor-pointer focus:ring-indigo-500">
+                            <label for="shop-primer" class="ml-3 flex-1 text-gray-700 peer-checked:line-through peer-checked:text-gray-400 cursor-pointer transition-colors duration-200">
+                                <strong>Primer:</strong> 1 Gallon MAPEI EcoPrim Grip Liquid Primer (if Surface Prep option is selected) <em class="text-xs text-indigo-600">(Lowe's Item #459358)</em>.
+                            </label>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" id="shop-spacers" class="peer mt-0.5 h-5 w-5 text-indigo-600 rounded border-gray-300 cursor-pointer focus:ring-indigo-500">
+                            <label for="shop-spacers" class="ml-3 flex-1 text-gray-700 peer-checked:line-through peer-checked:text-gray-400 cursor-pointer transition-colors duration-200">
+                                <strong>Spacers:</strong> 2 packs of BARWALT 1/16-in Plastic Straight Tile Spacers <em class="text-xs text-indigo-600">(Lowe's Item #5992026)</em>.
+                            </label>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" id="shop-protection" class="peer mt-0.5 h-5 w-5 text-indigo-600 rounded border-gray-300 cursor-pointer focus:ring-indigo-500">
+                            <label for="shop-protection" class="ml-3 flex-1 text-gray-700 peer-checked:line-through peer-checked:text-gray-400 cursor-pointer transition-colors duration-200">
+                                <strong>Surface Protection:</strong> 1 Project Source Paper Drop Cloth <em class="text-xs text-indigo-600">(Lowe's Item #126347)</em> & 1 roll ScotchBlue Painters Tape <em class="text-xs text-indigo-600">(Lowe's Item #590695)</em>.
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-2">Contractor-Supplied Items</h4>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Professional labor and expertise.</li>
+                        <li>Wet saw and diamond blades.</li>
+                        <li>Mortar mixers and buckets.</li>
+                        <li>Trowels, floats, and all standard tile-setting hand tools.</li>
+                        <li>Cleanup equipment.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-8 p-4 bg-gray-50 rounded border border-gray-200 text-sm text-gray-600 italic">
+                <p><strong>Notes:</strong> Contractor is not responsible for repairing major pre-existing drywall damage unless specified above. Pricing assumes standard tile layouts (e.g., subway, stacked); intricate patterns like herringbone may require a revised estimate.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const BASE_PRICE = 650.00; 
+        const PREP_PRICE = 150.00;
+        const CC_FEE = 0.04;    
+
+        const ccCheckbox = document.getElementById('use-credit-card');
+        const prepCheckbox = document.getElementById('add-prep');
+        const totalPriceEl = document.getElementById('total-price');
+        const feeNoticeEl = document.getElementById('fee-notice');
+        const paymentFinalEl = document.getElementById('payment-final-amount');
+        const durationDisplay = document.getElementById('duration-display');
+        const timelineList = document.getElementById('timeline-list');
+
+        // Set date input to today
+        document.getElementById('date').valueAsDate = new Date();
+
+        function updateProposal() {
+            let total = BASE_PRICE;
+            
+            // Add prep price if selected
+            if (prepCheckbox.checked) {
+                total += PREP_PRICE;
+                durationDisplay.textContent = '3';
+                timelineList.innerHTML = `
+                    <li><strong>Tuesday:</strong> Start cover-up, surface prep & priming, begin layout, and start installing tile.</li>
+                    <li><strong>Wednesday:</strong> Finishing tile installation.</li>
+                    <li><strong>Thursday:</strong> Grouting and final cleanup.</li>
+                `;
+            } else {
+                durationDisplay.textContent = '2';
+                timelineList.innerHTML = `
+                    <li><strong>Tuesday:</strong> Start cover-up, begin layout, and start installing tile.</li>
+                    <li><strong>Wednesday:</strong> Finishing tile installation, grouting, and final cleanup.</li>
+                `;
+            }
+
+            // Apply credit card fee if selected
+            if (ccCheckbox.checked) {
+                total = total * (1 + CC_FEE);
+                feeNoticeEl.classList.remove('hidden');
+            } else {
+                feeNoticeEl.classList.add('hidden');
+            }
+            
+            const formattedTotal = total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            totalPriceEl.textContent = `$${formattedTotal}`;
+
+            paymentFinalEl.textContent = formattedTotal;
+        }
+
+        ccCheckbox.addEventListener('change', updateProposal);
+        prepCheckbox.addEventListener('change', updateProposal);
+        updateProposal();
+
+        // --- Signature Pad Logic ---
+        const canvas = document.getElementById('signature-pad');
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+
+        function resizeCanvas() {
+            const ratio = Math.max(window.devicePixelRatio || 1, 1);
+            const w = canvas.offsetWidth;
+            const h = canvas.offsetHeight;
+            canvas.width = w * ratio;
+            canvas.height = h * ratio;
+            ctx.scale(ratio, ratio);
+        }
+        window.addEventListener('resize', resizeCanvas);
+        setTimeout(resizeCanvas, 200);
+
+        function getPos(evt) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+            const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        function start(e) {
+            drawing = true;
+            const pos = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 2;
+        }
+
+        function draw(e) {
+            if (!drawing) return;
+            const pos = getPos(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+            if (e.cancelable) e.preventDefault();
+        }
+
+        function stop() { drawing = false; }
+
+        canvas.addEventListener('mousedown', start);
+        canvas.addEventListener('mousemove', draw);
+        window.addEventListener('mouseup', stop);
+        canvas.addEventListener('touchstart', (e) => { if(e.target === canvas) { e.preventDefault(); start(e); } }, {passive: false});
+        canvas.addEventListener('touchmove', (e) => { if(e.target === canvas) { e.preventDefault(); draw(e); } }, {passive: false});
+        canvas.addEventListener('touchend', stop);
+
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    </script>
+</body>
+</html>
